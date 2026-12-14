@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">ToDoLista</string>
+    <string name="pocetni_naslov">TGS Notes</string>
+    <string name="pocetni_opis">Jednostavna To-Do lista za školske obaveze.</string>
+    <string name="dugme_zapocni">Započni</string>
+    <string name="logo_opis">Logo aplikacije</string>
+</resources>
