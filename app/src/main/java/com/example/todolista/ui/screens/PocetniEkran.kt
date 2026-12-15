@@ -1,5 +1,7 @@
 package com.example.todolista.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,8 +17,15 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -30,6 +39,15 @@ fun PocetniEkran(
     onZapocniClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // U Previewu je odmah vidljivo; na uređaju se logo i naslov postepeno pojave
+    var vidljivo by remember { mutableStateOf(LocalInspectionMode.current) }
+    LaunchedEffect(Unit) { vidljivo = true }
+    val providnost by animateFloatAsState(
+        targetValue = if (vidljivo) 1f else 0f,
+        animationSpec = tween(durationMillis = 1500),
+        label = "pojavljivanje"
+    )
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -41,13 +59,14 @@ fun PocetniEkran(
         Image(
             painter = painterResource(R.drawable.logo_privremeni),
             contentDescription = stringResource(R.string.logo_opis),
-            modifier = Modifier.size(120.dp)
+            modifier = Modifier.size(120.dp).alpha(providnost)
         )
         Spacer(modifier = Modifier.height(24.dp))
         Text(
             text = stringResource(R.string.pocetni_naslov),
             style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.onBackground
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.alpha(providnost)
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
