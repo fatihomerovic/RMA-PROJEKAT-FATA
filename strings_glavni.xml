@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glavni_naslov">Moja lista</string>
+    <string name="glavni_opis">Ovdje dolazi lista</string>
+    <string name="dugme_nazad">Nazad</string>
+</resources>
