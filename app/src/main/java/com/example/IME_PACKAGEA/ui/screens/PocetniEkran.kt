@@ -1,5 +1,5 @@
 
-package com.example.mojaaplikacija.ui.screens
+package com.example.todolist.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -11,8 +11,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.mojaaplikacija.R
-import com.example.mojaaplikacija.ui.theme.MojaAplikacijaTheme
+import com.example.todolist.R
+import com.example.todolist.ui.theme.ToDoListTheme
 
 @Composable
 fun PocetniEkran(onZapocniClick: () -> Unit) {
@@ -25,7 +25,7 @@ fun PocetniEkran(onZapocniClick: () -> Unit) {
     ) {
         Image(
             painter = painterResource(R.drawable.logo),
-            contentDescription = "Logo",
+            contentDescription = "Logo aplikacije",
             modifier = Modifier.size(150.dp)
         )
 
@@ -33,20 +33,22 @@ fun PocetniEkran(onZapocniClick: () -> Unit) {
 
         Text(
             text = stringResource(R.string.naslov),
-            style = MaterialTheme.typography.headlineLarge
+            style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.primary
         )
 
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
             text = stringResource(R.string.opis),
-            style = MaterialTheme.typography.bodyLarge
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(modifier = Modifier.height(32.dp))
 
         Button(onClick = onZapocniClick) {
-            Text(stringResource(R.string.zapocni))
+            Text(text = stringResource(R.string.zapocni))
         }
     }
 }
@@ -54,7 +56,7 @@ fun PocetniEkran(onZapocniClick: () -> Unit) {
 @Preview(showBackground = true)
 @Composable
 fun PocetniEkranPreview() {
-    MojaAplikacijaTheme {
+    ToDoListTheme {
         PocetniEkran(onZapocniClick = {})
     }
 }
