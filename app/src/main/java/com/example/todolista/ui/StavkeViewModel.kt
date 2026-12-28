@@ -1,6 +1,9 @@
 package com.example.todolista.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.example.todolista.model.Zadatak
 
@@ -12,6 +15,10 @@ class StavkeViewModel : ViewModel() {
         Zadatak(2, "Napisati sastav iz njemačkog", "Škola"),
         Zadatak(3, "Pripremiti materijale za školski projekat", "Škola")
     )
+
+    // Odabrani filter: 0 = Sve, 1 = Neoznačene, 2 = Označene
+    // U ViewModelu ostaje i poslije rotacije i povratka sa detalja
+    var filter by mutableIntStateOf(0)
 
     private var sljedeciId = 4
 

@@ -26,7 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -59,7 +58,6 @@ fun GlavniEkran(
 
     // Stanje koje mora preživjeti rotaciju
     var prikaziDijalog by rememberSaveable { mutableStateOf(false) }
-    var filter by rememberSaveable { mutableIntStateOf(0) } // 0 = Sve, 1 = Neoznačene, 2 = Označene
 
     // Zadatak za koji je otvoren dijalog brisanja (null = nijedan)
     var zaBrisanje by remember { mutableStateOf<Zadatak?>(null) }
@@ -69,7 +67,7 @@ fun GlavniEkran(
     val porukaObrisano = stringResource(R.string.stavka_obrisana)
     val akcijaPonisti = stringResource(R.string.ponisti)
 
-    val prikazani = when (filter) {
+    val prikazani = when (viewModel.filter) {
         1 -> zadaci.filter { !it.zavrsen }
         2 -> zadaci.filter { it.zavrsen }
         else -> zadaci.toList()
@@ -106,18 +104,18 @@ fun GlavniEkran(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FilterChip(
-                    selected = filter == 0,
-                    onClick = { filter = 0 },
+                    selected = viewModel.filter == 0,
+                    onClick = { viewModel.filter = 0 },
                     label = { Text(stringResource(R.string.filter_sve)) }
                 )
                 FilterChip(
-                    selected = filter == 1,
-                    onClick = { filter = 1 },
+                    selected = viewModel.filter == 1,
+                    onClick = { viewModel.filter = 1 },
                     label = { Text(stringResource(R.string.filter_neoznacene)) }
                 )
                 FilterChip(
-                    selected = filter == 2,
-                    onClick = { filter = 2 },
+                    selected = viewModel.filter == 2,
+                    onClick = { viewModel.filter = 2 },
                     label = { Text(stringResource(R.string.filter_oznacene)) }
                 )
             }
