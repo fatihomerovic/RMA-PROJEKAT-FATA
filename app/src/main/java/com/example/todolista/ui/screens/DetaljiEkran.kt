@@ -6,27 +6,40 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.todolista.R
 import com.example.todolista.model.Zadatak
+import com.example.todolista.ui.components.DodajStavkuDijalog
 import com.example.todolista.ui.theme.ToDoListaTheme
 
-// Ekran detalja: prikazuje sva polja jednog zadatka.
+// Ekran detalja: prikazuje sva polja zadatka i omogućava izmjenu.
 @Composable
 fun DetaljiEkran(
     zadatak: Zadatak,
     onNazadClick: () -> Unit,
+    onSacuvaj: (String, String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var prikaziUredi by rememberSaveable { mutableStateOf(false) }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -37,7 +50,6 @@ fun DetaljiEkran(
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
         ) {
-            // Naziv je naslov, ostala polja su ispod
             Text(
                 text = zadatak.naziv,
                 style = MaterialTheme.typography.headlineLarge,
@@ -57,6 +69,15 @@ fun DetaljiEkran(
                     stringResource(R.string.status_aktivan)
                 }
             )
+            Spacer(modifier = Modifier.height(32.dp))
+            OutlinedButton(onClick = { prikaziUredi = true }) {
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = null
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(stringResource(R.string.uredi))
+            }
         }
         Button(
             onClick = onNazadClick,
@@ -64,6 +85,21 @@ fun DetaljiEkran(
         ) {
             Text(stringResource(R.string.dugme_nazad))
         }
+    }
+
+    // Isti dijalog kao za dodavanje, ali sa naslovom, dugmetom i poljima za izmjenu
+    if (prikaziUredi) {
+        DodajStavkuDijalog(
+            onPotvrdi = { naziv, kategorija ->
+                onSacuvaj(naziv, kategorija)
+                prikaziUredi = false
+            },
+            onOdustani = { prikaziUredi = false },
+            naslov = stringResource(R.string.dijalog_uredi),
+            tekstDugmeta = stringResource(R.string.dijalog_sacuvaj),
+            pocetniNaziv = zadatak.naziv,
+            pocetnaKategorija = zadatak.kategorija
+        )
     }
 }
 
@@ -89,7 +125,8 @@ fun DetaljiEkranPreview() {
     ToDoListaTheme {
         DetaljiEkran(
             zadatak = Zadatak(1, "Završiti prezentaciju iz informatike", "Škola"),
-            onNazadClick = {}
+            onNazadClick = {},
+            onSacuvaj = { _, _ -> }
         )
     }
 }
