@@ -1,3 +1,23 @@
+# ToDoLista – RMA Grupa 1
+
+ToDoLista (TGS Notes) je jednostavna Android aplikacija za školske i lične obaveze. Korisnik dodaje zadatke po kategorijama, uređuje ih, označava kao završene, filtrira i briše. Lista ostaje sačuvana i kad se aplikacija zatvori.
+
+## Članovi grupe
+- Fatih Omerovic – navigacija, označavanje i filter, bonusi (trajno čuvanje, brisanje sa detalja, ikona)
+- Ajla Serdarević – boje i tema, brisanje sa poništavanjem
+- Tarik Imamović – početni ekran, detalji i izmjena
+- Aldin PREZIME – početni ekran (Vježba 2), README
+
+## Funkcije
+- Lista stavki, dodavanje, detalji, izmjena, brisanje sa poništavanjem
+- Označavanje i filter
+- Trajno čuvanje, tamna tema, ikona aplikacije
+
+## Ekrani
+![Početni ekran](docs/screenshots/pocetni_ekran.png)
+![Glavni ekran](docs/screenshots/glavni_ekran.png)
+![Detalji](docs/screenshots/detalji.png)
+
 ## Ekran detalja i izmjena stavke (Tarik Imamović)
 
 Klik na stavku u listi otvara ekran detalja sa nazivom, kategorijom i statusom.
