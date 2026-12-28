@@ -13,11 +13,6 @@ ToDoLista (TGS Notes) je jednostavna Android aplikacija za školske i lične oba
 - Označavanje i filter
 - Trajno čuvanje, tamna tema, ikona aplikacije
 
-## Ekrani
-![Početni ekran](docs/screenshots/pocetni_ekran.png)
-![Glavni ekran](docs/screenshots/glavni_ekran.png)
-![Detalji](docs/screenshots/detalji.png)
-
 ## Ekran detalja i izmjena stavke (Tarik Imamović)
 
 Klik na stavku u listi otvara ekran detalja sa nazivom, kategorijom i statusom.
