@@ -66,6 +66,10 @@ fun AppEkrani(viewModel: StavkeViewModel = viewModel()) {
                 onSacuvaj = { naziv, kategorija ->
                     viewModel.izmijeni(odabrani.id, naziv, kategorija)
                 },
+                onObrisi = {
+                    viewModel.obrisi(odabrani)
+                    odabraniId = null
+                },
                 modifier = Modifier.safeDrawingPadding()
             )
             else -> GlavniEkran(
