@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">ToDoLista</string>
+    <string name="pocetni_naslov">TGS Notes</string>
+    <string name="pocetni_opis">Jednostavna To-Do lista za školske obaveze.</string>
+    <string name="dugme_zapocni">Započni</string>
+    <string name="logo_opis">Logo aplikacije</string>
+
+    <string name="glavni_naslov">Zadaci (%1$d)</string>
+    <string name="dugme_nazad">Nazad</string>
+    <string name="dodaj_stavku">Dodaj zadatak</string>
+    <string name="lista_prazna">Lista je prazna. Dodajte prvi zadatak.</string>
+
+    <string name="filter_sve">Sve</string>
+    <string name="filter_neoznacene">Neoznačene</string>
+    <string name="filter_oznacene">Označene</string>
+    <string name="filter_prazan">Nema stavki za ovaj filter.</string>
+
+    <string name="dijalog_nova_stavka">Novi zadatak</string>
+    <string name="dijalog_dodaj">Dodaj</string>
+    <string name="dijalog_uredi">Uredi zadatak</string>
+    <string name="dijalog_sacuvaj">Sačuvaj</string>
+    <string name="dijalog_otkazi">Otkaži</string>
+    <string name="dijalog_obrisi">Obriši</string>
+    <string name="polje_naziv">Naziv</string>
+    <string name="polje_kategorija">Kategorija</string>
+    <string name="greska_prazan_naziv">Naziv ne smije biti prazan.</string>
+
+    <string name="obrisi_stavku">Obriši stavku</string>
+    <string name="obrisi_pitanje">Obrisati „%1$s“?</string>
+    <string name="stavka_obrisana">Stavka obrisana</string>
+    <string name="ponisti">Poništi</string>
+
+    <string name="detalji_kategorija">Kategorija</string>
+    <string name="detalji_status">Status</string>
+    <string name="status_zavrsen">Završen</string>
+    <string name="status_aktivan">Aktivan</string>
+    <string name="uredi">Uredi</string>
+</resources>
